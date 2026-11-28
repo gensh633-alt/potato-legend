@@ -679,6 +679,37 @@ const state = {
   }
 };
 
+if (!state.ownedSkins || !Array.isArray(state.ownedSkins)) {
+    state.ownedSkins = ['default'];
+}
+if (!state.ownedSkins.includes('default')) {
+    state.ownedSkins.unshift('default');
+}
+
+if (!Array.isArray(state.skills) || state.skills.length === 0) {
+    state.skills = [
+        // === ЛЕВАЯ ВЕТКА (КЛИК) ===
+        {id:'s_click',name:'Сильный клик',desc:'+10% к клику за ур.',max:5,cost:[2,3,5,8,12],lvl:0,type:'click'},
+        {id:'p_click1',name:'Точность',desc:'+5% к клику',max:1,cost:[4],lvl:0,type:'click'},
+        {id:'p_click2',name:'Мастерство',desc:'+5% к клику',max:1,cost:[8],lvl:0,type:'click'},
+        {id:'s_cheap',name:'Скидочка',desc:'-5% к цене апгрейдов',max:5,cost:[3,5,8,12,20],lvl:0,type:'click'},
+        {id:'p_click3',name:'Разрушитель',desc:'+10% к клику',max:1,cost:[15],lvl:0,type:'click'},
+
+        // === ПРАВАЯ ВЕТКА (АВТО) ===
+        {id:'s_auto',name:'Автоматика',desc:'+10% к авто за ур.',max:5,cost:[2,3,5,8,12],lvl:0,type:'auto'},
+        {id:'p_auto1',name:'Конвейер',desc:'+5% к авто',max:1,cost:[4],lvl:0,type:'auto'},
+        {id:'p_auto2',name:'Оптимизация',desc:'+5% к авто',max:1,cost:[8],lvl:0,type:'auto'},
+        {id:'s_start',name:'Стартовый капитал',desc:'+5000 картошек при сбросе',max:3,cost:[3,6,10],lvl:0,type:'auto'},
+        {id:'p_auto3',name:'Синергия',desc:'+10% к авто',max:1,cost:[15],lvl:0,type:'auto'},
+
+        // === ЦЕНТРАЛЬНАЯ ВЕТКА (ДУШИ) ===
+        {id:'s_soul',name:'Опытная душа',desc:'+15% душ при сбросе',max:5,cost:[5,8,12,20,35],lvl:0,type:'soul'},
+        {id:'p_global1',name:'Воля',desc:'+2% ко всему',max:1,cost:[10],lvl:0,type:'soul'},
+        {id:'s_soul2',name:'Резонанс душ',desc:'+15% душ при сбросе',max:3,cost:[15,25,40],lvl:0,type:'soul'},
+        {id:'p_global2',name:'Абсолют',desc:'+3% ко всему',max:1,cost:[25],lvl:0,type:'soul'}
+    ];
+}
+ 
 const skLvl = id => state.skills.find(s=>s.id===id).lvl;
 const eqSkin = () => skinById(state.equippedSkin) || SKINS[0];
 const eqEffect = () => SKIN_EFFECTS[state.equippedSkin] || {};
