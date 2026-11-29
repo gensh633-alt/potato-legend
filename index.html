@@ -583,7 +583,7 @@ const DAILIES = [
   {id:'buy10', name:'Купи 10 апгрейдов', target:10, reward:{souls:2}, track:'buysToday'},
   {id:'open1', name:'Открой 1 кейс', target:1, reward:{souls:3}, track:'casesToday'},
   {id:'event1', name:'Победи 1 ивент', target:1, reward:{souls:4}, track:'eventsToday'},
-  {id:'prestige1', name:'Сделай 1 престиж', target:1, reward:{souls:8}, track:'prestigesToday'},
+  {id:'prestige1', name:'Переродись 1 раз', target:1, reward:{souls:8}, track:'prestigesToday'},
   {id:'click10000', name:'Кликни 10 000 раз', target:10000, reward:{souls:15}, track:'clicksToday'},
   {id:'earn1b', name:'Набей 1B картошек', target:1e9, reward:{souls:20}, track:'earnedToday'},
   {id:'buy50', name:'Купи 50 апгрейдов', target:50, reward:{souls:10}, track:'buysToday'}
@@ -643,26 +643,26 @@ const state = {
     {id:'time_machine',name:'Машина времени',desc:'+500K/сек',base:1e15,type:'auto',value:550000,owned:0,max:9999},
     {id:'god_potato',name:'Божественная картошка',desc:'+5M/сек',base:1e18,type:'auto',value:10000000,owned:0,max:9999}
 ],
-    skills:[
+     skills:[
     // === ЛЕВАЯ ВЕТКА (КЛИК) ===
-    {id:'s_click',name:'Сильный клик',desc:'+10% к клику за ур.',max:5,cost:[2,3,5,8,12],lvl:0,type:'click'},
-    {id:'p_click1',name:'Точность',desc:'+5% к клику',max:1,cost:[4],lvl:0,type:'click'},
-    {id:'p_click2',name:'Мастерство',desc:'+5% к клику',max:1,cost:[8],lvl:0,type:'click'},
+    {id:'s_click',name:'Сильный клик',desc:'+10% к клику за уровень',max:5,cost:[2,3,5,8,12],lvl:0,type:'click'},
+    {id:'p_click1',name:'Точность',desc:'+4% шанс крита (клик x5)',max:1,cost:[4],lvl:0,type:'click',bonus:'crit'},
+    {id:'p_click2',name:'Мастерство',desc:'Скины дают +50% к своему бонусу клика',max:1,cost:[8],lvl:0,type:'click',bonus:'skinBoost'},
     {id:'s_cheap',name:'Скидочка',desc:'-5% к цене апгрейдов',max:5,cost:[3,5,8,12,20],lvl:0,type:'click'},
-    {id:'p_click3',name:'Разрушитель',desc:'+10% к клику',max:1,cost:[15],lvl:0,type:'click'},
+    {id:'p_click3',name:'Разрушитель',desc:'Каждый клик бьёт по всем ивент-врагам',max:1,cost:[15],lvl:0,type:'click',bonus:'aoeClick'},
 
     // === ПРАВАЯ ВЕТКА (АВТО) ===
     {id:'s_auto',name:'Автоматика',desc:'+10% к авто за ур.',max:5,cost:[2,3,5,8,12],lvl:0,type:'auto'},
-    {id:'p_auto1',name:'Конвейер',desc:'+5% к авто',max:1,cost:[4],lvl:0,type:'auto'},
-    {id:'p_auto2',name:'Оптимизация',desc:'+5% к авто',max:1,cost:[8],lvl:0,type:'auto'},
+    {id:'p_auto1',name:'Конвейер',desc:'Каждый клик даёт дополнительно 1 секунду твоего авто-дохода',max:1,cost:[4],lvl:0,type:'auto',bonus:'clickToAuto'},
+    {id:'p_auto2',name:'Оптимизация',desc:'Авто-доход работает в 2 раза быстрее',max:1,cost:[8],lvl:0,type:'auto',bonus:'autoSpeed'},
     {id:'s_start',name:'Стартовый капитал',desc:'+5000 картошек при сбросе',max:3,cost:[3,6,10],lvl:0,type:'auto'},
-    {id:'p_auto3',name:'Синергия',desc:'+10% к авто',max:1,cost:[15],lvl:0,type:'auto'},
+    {id:'p_auto3',name:'Синергия',desc:'Бонус к авто равен бонусу к клику',max:1,cost:[15],lvl:0,type:'auto',bonus:'synergy'},
 
     // === ЦЕНТРАЛЬНАЯ ВЕТКА (ДУШИ) ===
     {id:'s_soul',name:'Опытная душа',desc:'+15% душ при сбросе',max:5,cost:[5,8,12,20,35],lvl:0,type:'soul'},
-    {id:'p_global1',name:'Воля',desc:'+2% ко всему',max:1,cost:[10],lvl:0,type:'soul'},
+    {id:'p_global1',name:'Воля',desc:'Кейсы стоят на 1 душу меньше',max:5,cost:[5,8,10,13,16],lvl:0,type:'soul',bonus:'cheapCases'},
     {id:'s_soul2',name:'Резонанс душ',desc:'+15% душ при сбросе',max:3,cost:[15,25,40],lvl:0,type:'soul'},
-    {id:'p_global2',name:'Абсолют',desc:'+3% ко всему',max:1,cost:[25],lvl:0,type:'soul'}
+    {id:'p_global2',name:'Абсолют',desc:'Шанс выбить мифик/легендарку в кейсах x2',max:1,cost:[25],lvl:0,type:'soul',bonus:'luck'}
   ],
   daily:{date:'',progress:0,done:false,claimed:false,defId:''},
   streak:0,bestStreak:0,lastClaimDate:'',dailiesDone:0,
@@ -757,46 +757,60 @@ function coreBonuses() {
 
 const tierMul = owned => Math.pow(1.5, Math.floor(owned/10));
 
+function hasSkill(id) {
+    const s = state.skills.find(x => x.id === id);
+    return s && s.lvl > 0;
+}
+ 
 function clickPower() {
   const e = eqEffect();
   const ab = achBonuses(), cb = collectionBonuses(), cr = coreBonuses();
   let base = 1 + state.items.filter(i=>i.type==='click').reduce((a,b)=>a+b.value*b.owned*tierMul(b.owned),0);
   base *= (1 + skLvl('s_click')*.1);
-  // Учет пассивов
-  if (state.skills.find(s=>s.id==='p_click1')?.lvl) base *= 1.05;
-  if (state.skills.find(s=>s.id==='p_click2')?.lvl) base *= 1.05;
-  if (state.skills.find(s=>s.id==='p_click3')?.lvl) base *= 1.10;
   
-  base *= (1 + (eqSkin().clickBonus||0));
+  // Уникальный эффект p_click2 (Мастерство)
+  let skinClickBonus = eqSkin().clickBonus || 0;
+  if (hasSkill('p_click2')) skinClickBonus *= 1.5;
+  base *= (1 + skinClickBonus);
+  
   base *= (e.clickMul || 1);
   base *= ab.clickMul * cb.clickMul * cr.clickMul;
   base *= (e.globalMul || 1) * ab.globalMul * cb.globalMul;
-  // Глобальные пассивы
-  if (state.skills.find(s=>s.id==='p_global1')?.lvl) base *= 1.02;
-  if (state.skills.find(s=>s.id==='p_global2')?.lvl) base *= 1.03;
+  
+  // Уникальный эффект p_click1 (Точность: 10% шанс крита x5)
+  // Сам крит мы вызовем в обработчике клика, а тут просто вернем базу
   return base;
 }
+ 
 function autoPower() {
   const e = eqEffect();
   const ab = achBonuses(), cb = collectionBonuses(), cr = coreBonuses();
   let base = state.items.filter(i=>i.type==='auto').reduce((a,b)=>a+b.value*b.owned*tierMul(b.owned),0);
+  
   base *= (1 + skLvl('s_auto')*.1);
-  // Учет пассивов
-  if (state.skills.find(s=>s.id==='p_auto1')?.lvl) base *= 1.05;
-  if (state.skills.find(s=>s.id==='p_auto2')?.lvl) base *= 1.05;
-  if (state.skills.find(s=>s.id==='p_auto3')?.lvl) base *= 1.10;
+  
+  // Уникальный эффект p_auto3 (Синергия: авто получает бонус от прокачки клика)
+  if (hasSkill('p_auto3')) {
+      base *= (1 + skLvl('s_click')*.1);
+  }
+
+  // Уникальный эффект p_auto2 (Оптимизация: авто в 2 раза быстрее)
+  if (hasSkill('p_auto2')) {
+      base *= 2;
+  }
 
   base *= (1 + (eqSkin().autoBonus||0));
   base *= (e.autoMul || 1);
+  
   if (e.incomePerCase) base *= (1 + Math.min(e.incomePerCaseCap, state.casesOpened * e.incomePerCase));
   if (e.autoPerEvent)  base *= (1 + Math.min(e.autoPerEventCap, state.eventsWon * e.autoPerEvent));
+  
   base *= ab.autoMul * cb.autoMul * cr.autoMul;
   base *= (e.globalMul || 1) * ab.globalMul * cb.globalMul;
-  // Глобальные пассивы
-  if (state.skills.find(s=>s.id==='p_global1')?.lvl) base *= 1.02;
-  if (state.skills.find(s=>s.id==='p_global2')?.lvl) base *= 1.03;
+  
   return base;
 }
+ 
 function itemPrice(it) {
   const cr = coreBonuses();
   return Math.floor(it.base * Math.pow(1.15, it.owned) * (1 - skLvl('s_cheap')*.05) * cr.priceMul);
@@ -1706,10 +1720,42 @@ $('#previewEquip').onclick=()=>{ if(previewId&&state.ownedSkins.includes(preview
 
 let spinning=false;
 $('#openCaseBtn').onclick=()=>{
-  const c=caseById(state.selectedCase); if(spinning||soulsAvail()<c.cost) return;
-  spinning=true; state.soulsSpent+=c.cost; state.casesOpened++; state.casesToday++;
+  const c=caseById(state.selectedCase); 
+  
+  // 1. Считаем скидку от скилла "Воля" (p_global1)
+  let caseCost = c.cost;
+  if (hasSkill('p_global1')) {
+      caseCost = Math.max(1, c.cost - skLvl('p_global1'));
+  }
+
+  if(spinning||soulsAvail()<caseCost) return;
+  spinning=true; 
+  
+  // Списываем правильную стоимость
+  state.soulsSpent += caseCost; 
+  state.casesOpened++; 
+  state.casesToday++;
+  
   if (state.equippedSkin==='px_cyber') state.secrets.pxCyberCases++;
-  renderCPS(); renderCases();
+  
+  // 2. Считаем шансы с удачей (p_global2)
+  let luckMul = hasSkill('p_global2') ? 2 : 1;
+  let weights = {
+      common: c.w.common || 0,
+      uncommon: c.w.uncommon || 0,
+      rare: c.w.rare || 0,
+      epic: c.w.epic || 0,
+      legendary: (c.w.legendary || 0) * luckMul,
+      mythic: (c.w.mythic || 0) * luckMul
+  };
+  
+  let totalW = Object.values(weights).reduce((a,b)=>a+b,0);
+  let r = Math.random() * totalW, rar='common';
+  
+  for(const k in weights){ 
+    r -= weights[k]; 
+    if(r<=0){ rar=k; break; } 
+  }
   let r=Math.random()*Object.values(c.w).reduce((a,b)=>a+b,0), rar='common';
   for(const k in c.w){ r-=c.w[k]; if(r<=0){ rar=k; break; } }
   const pool=c.skins.map(skinById).filter(Boolean), byR=pool.filter(s=>s.rarity===rar);
@@ -1812,31 +1858,61 @@ $('#potatoWrap').onclick=e=>{
   resetIdle();
   let add = clickPower();
   const e2 = eqEffect();
+  
   if (e2.gambleZero || e2.gambleJackpot) {
     const r = Math.random();
     if (r < (e2.gambleZero||0)) add = 0;
     else if (r < (e2.gambleZero||0) + (e2.gambleJackpot||0)) add *= (e2.jackpotMul||10);
   }
+  
   let crit = false;
   if (e2.critChance && Math.random() < e2.critChance) { add *= (e2.critMul||5); crit = true; }
   if (state.secrets.comboBuff) { add *= 1.5; state.secrets.comboBuff = false; }
+
+  // ========================================================
+  // ВСТАВКА НОВЫХ УНИКАЛЬНЫХ ЭФФЕКТОВ:
+  // 1. Крит от Точности (p_click1)
+  if (hasSkill('p_click1') && Math.random() < 0.10) {
+      add *= 5;
+      crit = true;
+  }
+
+  // 2. Урон по ивентам от Разрушителя (p_click3)
+  if (hasSkill('p_click3') && activeEvent) {
+      raiders.forEach(r => { if (!r.dead) r.hit(add * 0.1, r.x, r.y); });
+  }
+
+  // 3. Конвейер (p_auto1) - +1 сек авто-дохода
+  if (hasSkill('p_auto1')) {
+      const autoBonus = autoPower();
+      state.count += autoBonus;
+      state.total += autoBonus;
+      state.totalAllTime += autoBonus;
+  }
+ 
   state.count+=add; state.total+=add; state.totalAllTime+=add;
+  
   state.totalClicks++; state.clicksToday++; state.earnedToday += add;
   if (state.equippedSkin === 'dark') state.secrets.darkClicks++;
   const h = new Date().getHours();
   if (h >= 0 && h < 5) state.secrets.nightClicks++;
   checkCombo();
+  
   $('#potatoWrap').classList.remove('pop'); void $('#potatoWrap').offsetWidth; $('#potatoWrap').classList.add('pop');
   haptic('light');
+  
   const f=document.createElement('div'); f.className='float';
   f.textContent=(crit?'КРИТ! ':'')+'+'+fmt(add);
   if (crit) { f.style.color='#f472b6'; f.style.fontSize='1.7rem'; }
   f.style.left=e.clientX+'px'; f.style.top=e.clientY+'px';
   document.body.appendChild(f); setTimeout(()=>f.remove(),800);
-  renderCounter(); renderCPS();
+  
+  renderCounter();
+  renderCPS();
+  
   if (state.totalClicks % 50 === 0) checkAchievements();
   if (state.secrets.darkClicks === 666 && state.equippedSkin==='dark') { banner('Тёмная сторона картошки приняла тебя.', 6000); checkAchievements(); }
-  spawnSkinEffect(e); 
+  spawnSkinEffect(e);
 };
 
 function closePanel(id){ $('#'+id).classList.remove('open'); }
