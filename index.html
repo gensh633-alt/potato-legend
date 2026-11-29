@@ -1722,23 +1722,18 @@ let spinning=false;
 $('#openCaseBtn').onclick=()=>{
   const c=caseById(state.selectedCase); 
   
-  // 1. Считаем скидку от скилла "Воля" (p_global1)
   let caseCost = c.cost;
-  if (hasSkill('p_global1')) {
-      caseCost = Math.max(1, c.cost - skLvl('p_global1'));
-  }
+  if (hasSkill('p_global1')) caseCost = Math.max(1, c.cost - skLvl('p_global1'));
 
-  if(spinning||soulsAvail()<caseCost) return;
-  spinning=true; 
+  if(spinning || soulsAvail() < caseCost) return;
+  spinning = true; 
   
-  // Списываем правильную стоимость
   state.soulsSpent += caseCost; 
-  state.casesOpened++; 
-  state.casesToday++;
+  state.casesOpened++; state.casesToday++;
+  if (state.equippedSkin === 'px_cyber') state.secrets.pxCyberCases++;
+  renderCPS(); renderCases();
   
-  if (state.equippedSkin==='px_cyber') state.secrets.pxCyberCases++;
-  
-  // 2. Считаем шансы с удачей (p_global2)
+  // --- НОВЫЙ БЛОК ШАНСОВ ---
   let luckMul = hasSkill('p_global2') ? 2 : 1;
   let weights = {
       common: c.w.common || 0,
@@ -1750,37 +1745,55 @@ $('#openCaseBtn').onclick=()=>{
   };
   
   let totalW = Object.values(weights).reduce((a,b)=>a+b,0);
-  let r = Math.random() * totalW, rar='common';
+  let randNum = Math.random() * totalW; // Изменили r на randNum
+  let rar = 'common';
   
   for(const k in weights){ 
-    r -= weights[k]; 
-    if(r<=0){ rar=k; break; } 
+    randNum -= weights[k]; 
+    if(randNum <= 0){ rar = k; break; } 
   }
-  let r=Math.random()*Object.values(c.w).reduce((a,b)=>a+b,0), rar='common';
-  for(const k in c.w){ r-=c.w[k]; if(r<=0){ rar=k; break; } }
-  const pool=c.skins.map(skinById).filter(Boolean), byR=pool.filter(s=>s.rarity===rar);
-  const win=(byR.length?byR:pool)[Math.floor(Math.random()*(byR.length||pool.length))];
-  const isNew=!state.ownedSkins.includes(win.id), winIdx=35, tr=$('#rouletteTrack');
-  tr.innerHTML = Array.from({length:44},(_,i)=>{ const s=i===winIdx?win:pool[Math.floor(Math.random()*pool.length)]; return `<div class="rouletteItem" style="border-color:${RARITY[s.rarity].color}">${potatoSVG(s,54)}<div class="name">${s.name}</div><div class="rarity" style="color:${RARITY[s.rarity].color}">${RARITY[s.rarity].name}</div></div>`; }).join('');
+
+  // --- ДАЛЬШЕ ИДЕТ ТВОЙ СТАРЫЙ КОД ---
+  const pool = c.skins.map(skinById).filter(Boolean), byR = pool.filter(s=>s.rarity===rar);
+  const win = (byR.length?byR:pool)[Math.floor(Math.random()*(byR.length||pool.length))];
+  const isNew = !state.ownedSkins.includes(win.id), winIdx = 35, tr = $('#rouletteTrack');
+  
+  tr.innerHTML = Array.from({length:44},(_,i)=>{ 
+    const s=i===winIdx?win:pool[Math.floor(Math.random()*pool.length)]; 
+    return `<div class="rouletteItem" style="border-color:${RARITY[s.rarity].color}">${potatoSVG(s,54)}<div class="name">${s.name}</div><div class="rarity" style="color:${RARITY[s.rarity].color}">${RARITY[s.rarity].name}</div></div>`; 
+  }).join('');
+  
   $('#rouletteResult').classList.remove('show'); $('#rouletteOverlay').classList.add('show');
   tr.style.transition='none'; tr.style.transform='translateX(0)';
+  
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     const w=document.querySelector('.rouletteWindow').offsetWidth||600;
     tr.style.transition='transform 4s cubic-bezier(.15,.9,.25,1)';
     tr.style.transform=`translateX(${-(winIdx*108+54 - w/2 + (Math.random()*40-20))}px)`;
   }));
+  
   setTimeout(()=>{
     if(isNew) state.ownedSkins.push(win.id);
-    else { const refund = Math.floor(c.cost*0.5); state.soulsSpent=Math.max(0,state.soulsSpent-refund); }
-    const g=AURA_GLOW[win.aura];
+    else { const refund = Math.floor(caseCost*0.5); state.soulsSpent = Math.max(0, state.soulsSpent-refund); }
+    
+    const g = AURA_GLOW[win.aura];
     $('#resultPreview').innerHTML = (g?`<div class="bigAura" style="background:radial-gradient(circle,${g},transparent 75%)"></div>`:'')+potatoSVG(win,115);
-    $('#resultName').textContent=win.name; $('#resultName').style.color=RARITY[win.rarity].color;
+    $('#resultName').textContent = win.name; 
+    $('#resultName').style.color = RARITY[win.rarity].color;
+    
     const eff = SKIN_EFFECTS[win.id];
-    $('#resultRarity').textContent=`${RARITY[win.rarity].name} · ${eff?eff.label:skinBonusText(win)}`; $('#resultRarity').className='rrarity r-'+win.rarity;
-    $('#resultNew').style.display=isNew?'inline-block':'none'; $('#resultDup').style.display=isNew?'none':'block';
-    $('#rouletteResult').classList.add('show'); beep(1000,.2,'triangle',.07); hapticNotify('success');
-    checkAchievements(); renderAll(); renderSkins(); renderLists(); renderQuests(); renderLore(); save(); spinning=false;
+    $('#resultRarity').textContent = `${RARITY[win.rarity].name} · ${eff?eff.label:skinBonusText(win)}`; 
+    $('#resultRarity').className = 'rrarity r-'+win.rarity;
+    
+    $('#resultNew').style.display = isNew?'inline-block':'none'; 
+    $('#resultDup').style.display = isNew?'none':'block';
+    $('#rouletteResult').classList.add('show'); 
+    beep(1000,.2,'triangle',.07); hapticNotify('success');
+    
+    checkAchievements(); renderAll(); renderSkins(); renderLists(); renderQuests(); renderLore(); 
+    spinning=false;
     if (state.secrets.pxCyberCases >= 10) { state.secrets.pxCyberCases = 0; state.souls += 5; state.totalSoulsEarned += 5; banner('Взлом кейсов! +5 душ'); }
+    save();
   }, 4200);
 };
 $('#closeResult').onclick=()=>{ if(!spinning) $('#rouletteOverlay').classList.remove('show'); };
