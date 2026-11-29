@@ -1733,7 +1733,7 @@ $('#openCaseBtn').onclick=()=>{
   if (state.equippedSkin === 'px_cyber') state.secrets.pxCyberCases++;
   renderCPS(); renderCases();
   
-  // --- НОВЫЙ БЛОК ШАНСОВ ---
+  // --- ШАНСЫ С УДАЧЕЙ ---
   let luckMul = hasSkill('p_global2') ? 2 : 1;
   let weights = {
       common: c.w.common || 0,
@@ -1745,7 +1745,7 @@ $('#openCaseBtn').onclick=()=>{
   };
   
   let totalW = Object.values(weights).reduce((a,b)=>a+b,0);
-  let randNum = Math.random() * totalW; // Изменили r на randNum
+  let randNum = Math.random() * totalW;
   let rar = 'common';
   
   for(const k in weights){ 
@@ -1753,7 +1753,7 @@ $('#openCaseBtn').onclick=()=>{
     if(randNum <= 0){ rar = k; break; } 
   }
 
-  // --- ДАЛЬШЕ ИДЕТ ТВОЙ СТАРЫЙ КОД ---
+  // --- АНИМАЦИЯ ---
   const pool = c.skins.map(skinById).filter(Boolean), byR = pool.filter(s=>s.rarity===rar);
   const win = (byR.length?byR:pool)[Math.floor(Math.random()*(byR.length||pool.length))];
   const isNew = !state.ownedSkins.includes(win.id), winIdx = 35, tr = $('#rouletteTrack');
