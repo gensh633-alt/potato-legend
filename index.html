@@ -1919,7 +1919,19 @@ function openPreview(id){
   btn.disabled = !own || state.equippedSkin===id; btn.style.opacity = btn.disabled?.5:1;
 }
 $('#previewClose').onclick=()=>$('#previewOverlay').classList.remove('show');
-$('#previewEquip').onclick=()=>{ if(previewId&&state.ownedSkins.includes(previewId)){ applySkin(previewId); renderSkins(); save(); $('#previewOverlay').classList.remove('show'); haptic(); } };
+$('#previewEquip').onclick = () => {
+  if (previewId && state.ownedSkins.includes(previewId)) {
+    applySkin(previewId);
+    renderSkins();
+    save();
+    haptic();
+    // УБРАНА строка закрытия превью:
+    // $('#previewOverlay').classList.remove('show');
+    
+    // Можно добавить визуальный отклик, чтобы игрок понял, что скин надет
+    banner('Скин надет!');
+  }
+};
 
 let spinning=false;
 $('#openCaseBtn').onclick=()=>{
