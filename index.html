@@ -464,7 +464,17 @@ const AURA_GLOW = {
   sapphireSparkle:'rgba(59,130,246,.85)',pxSparkle:'rgba(250,204,21,.8)',pxLeaves:'rgba(155,188,15,.8)',pxCyber:'rgba(34,211,238,.75)',
   storm:'rgba(56,189,248,.85)',flames:'rgba(249,115,22,.85)',solarFlare:'rgba(250,204,21,.9)',crystalsPurple:'rgba(167,139,250,.85)',
   crystalsRuby:'rgba(244,63,94,.85)',toxic:'rgba(132,204,22,.85)',orbit:'rgba(99,102,241,.75)',diamondFacet:'rgba(125,211,252,.8)',
-  voidRift:'rgba(168,85,247,.85)',blackholeDisk:'rgba(251,191,36,.85)',rainbowSoft:'rgba(167,139,250,.7)'
+  voidRift:'rgba(168,85,247,.85)',blackholeDisk:'rgba(251,191,36,.85)',rainbowSoft:'rgba(167,139,250,.7)',
+  cyber_glitch:'rgba(0,255,255,.8)', acid:'rgba(163,230,53,.85)', moonDust:'rgba(148,163,184,.7)',
+  emeraldShine:'rgba(16,185,129,.85)', slimeDrop:'rgba(132,204,22,.7)', frostBite:'rgba(56,189,248,.9)',
+  starFlare:'rgba(250,204,21,.95)', darkSoul:'rgba(30,27,75,.9)', retroCoin:'rgba(239,68,68,.8)',
+  radiation:'rgba(163,230,53,1)', goldBar:'rgba(251,191,36,.9)', iceCrystal:'rgba(186,230,253,.8)',
+  venusClouds:'rgba(245,158,11,.85)', magicOrb:'rgba(192,132,252,.85)', neonPink:'rgba(236,72,153,.9)',
+  lightning:'rgba(250,204,21,.8)', shadow:'rgba(30,27,75,.8)', lava:'rgba(220,38,38,.9)',
+  pixelBlue:'rgba(59,130,246,.7)', runeGlow:'rgba(129,140,248,.9)', planetEarth:'rgba(34,197,94,.85)',
+  spirit:'rgba(192,132,252,.9)', goldCoin:'rgba(251,191,36,.8)',
+  verityCode: 'rgba(0,240,255,.9)',
+  sixtySevenGlow: 'rgba(255,102,0,.9)'
 };
 
 /* ================= СКИНЫ + ЛОР ================= */
@@ -521,6 +531,34 @@ const SKINS_RAW = [
     'Она — маленькое солнце. Она это знает. Она этим пользуется.'],
   ['pl_blackhole','Чёрная дыра','planetary','mythic','crater',['#1e1b4b','#09090b','#000000'],'#f59e0b','#18181b','#fbbf24','#f59e0b','#fbbf24','rgba(251,191,36,.9)','blackholeDisk','Аккреционный диск',.70,.35,
     'В глубине неё что-то шевельнулось. Оно тоже кликает. Оно уже кликает.']
+   // === НОВЫЕ 25 СКИНОВ ===
+  ['cyber_glitch','Глитч','pixel','epic','circuit',['#0ff','#f0f','#000'],'#0ff','#f0f','#000','#0ff','#f0f','rgba(0,255,255,.8)','cyber_glitch','Цифровой сбой',.35,.15,'Её код сломался. Она застряла между реальностями.'],
+  ['el_acid','Кислотная','elemental','rare','dots',['#a3e635','#65a30d','#1a2e05'],'#1a2e05','#84cc16','#1a2e05','#1a2e05','#1a2e05','rgba(163,230,53,.85)','acid','Кислотные капли',.18,.04,'Разъедает всё, к чему прикасается. Даже память.'],
+  ['pl_moon','Луна','planetary','rare','crater',['#f1f5f9','#94a3b8','#334155'],'#1e293b','#cbd5e1','#0f172a','#1e293b','#1e293b','rgba(148,163,184,.7)','moonDust','Лунная пыль',.06,.16,'Она вращается вокруг тебя. Ты этого не замечаешь.'],
+  ['crystal_emerald','Изумруд','classic','epic','grid',['#d1fae5','#10b981','#064e3b'],'#064e3b','#34d399','#022c22','#064e3b','#064e3b','rgba(16,185,129,.85)','emeraldShine','Изумрудный блеск',.22,.14,'Короли убивали за неё. Ты просто кликнул.'],
+  ['slime','Слизь','elemental','uncommon','dots',['#bef264','#65a30d','#365314'],'#1a2e05','#84cc16','#1a2e05','#1a2e05','#1a2e05','rgba(132,204,22,.7)','slimeDrop','Слизистые капли',.05,.05,'Она живая. И она хочет обниматься.'],
+  ['frost','Мороз','elemental','epic','grid',['#e0f2fe','#38bdf8','#0369a1'],'#082f49','#bae6fd','#0c4a6e','#0369a1','#0369a1','rgba(56,189,248,.9)','frostBite','Ледяной укус',.15,.25,'Прикосновение этой картошки оставляет след на душе.'],
+  ['pl_star','Звезда','planetary','legendary','stripes',['#fef08a','#facc15','#ca8a04'],'#713f12','#fde047','#422006','#713f12','#713f12','rgba(250,204,21,.95)','starFlare','Звёздная вспышка',.40,.20,'Она светит так ярко, что затмевает твои ошибки.'],
+  ['dark_soul','Тёмная душа','classic','epic','smoke',['#1e1b4b','#0f0a2e','#000'],'#000','#312e81','#fff','#000','#fff','rgba(30,27,75,.9)','darkSoul','Тёмная энергия',.28,.12,'Она видела то, что не должен видеть ни один овощ.'],
+  ['pixel_mario','Ретро-Блок','pixel','rare','pixel',['#ef4444','#b91c1c','#7f1d1d'],'#450a0a','#fca5a5','#000','#7f1d1d','#450a0a','rgba(239,68,68,.8)','retroCoin','Ретро-монеты',.12,.10,'Из неё выпадают монетки. Серьёзно. Попробуй.'],
+  ['toxic_waste','Радиоактив','elemental','legendary','dots',['#bef264','#a3e635','#4d7c0f'],'#1a2e05','#84cc16','#1a2e05','#365314','#1a2e05','rgba(163,230,53,1)','radiation','Радиация',.30,.35,'Счётчик Гейгера сходит с ума. Твой клик — тоже.'],
+  ['gold_bar','Слиток','classic','legendary','stripes',['#fef3c7','#f59e0b','#b45309'],'#78350f','#fbbf24','#451a03','#78350f','#78350f','rgba(251,191,36,.9)','goldBar','Золотой блеск',.55,.15,'Финансовый директор сказал, что это выгодное вложение.'],
+  ['ice_crystal','Кристалл льда','elemental','rare','grid',['#f0f9ff','#bae6fd','#0284c7'],'#075985','#7dd3fc','#082f49','#075985','#075985','rgba(186,230,253,.8)','iceCrystal','Кристаллический лёд',.12,.15,'Внутри неё застыла капля воды из древнего океана.'],
+  ['pl_venus','Венера','planetary','epic','crater',['#fde68a','#f59e0b','#92400e'],'#451a03','#d97706','#2a0d04','#451a03','#451a03','rgba(245,158,11,.85)','venusClouds','Облака Венеры',.08,.30,'Там 500 градусов. Картошке всё равно.'],
+  ['magic_potato','Магическая','classic','epic','smoke',['#f3e8ff','#d8b4fe','#9333ea'],'#581c87','#c084fc','#3b0764','#581c87','#581c87','rgba(192,132,252,.85)','magicOrb','Магические сферы',.35,.18,'Она выучила заклинание. Оно делает тебя богаче.'],
+  ['neon_pink','Неон','classic','mythic','circuit',['#fdf4ff','#ec4899','#831843'],'#4a044e','#f472b6','#4a044e','#831843','#4a044e','rgba(236,72,153,.9)','neonPink','Розовый неон',.60,.40,'Она светится в темноте. И в твоём кошельке.'],
+  ['pl_pluto','Плутон','planetary','common','crater',['#e2e8f0','#94a3b8','#475569'],'#1e293b','#cbd5e1','#0f172a','#1e293b','#1e293b','rgba(148,163,184,.5)','moonDust','Пыль Плутона',.02,.03,'Она больше не планета. Но для тебя — всегда.'],
+  ['storm_lightning','Молния','elemental','epic','stripes',['#fef08a','#facc15','#ca8a04'],'#713f12','#fde047','#422006','#713f12','#713f12','rgba(250,204,21,.8)','lightning','Вспышки молний',.25,.20,'Она бьёт током каждого, кто её обижает.'],
+  ['shadow','Тень','classic','rare','smoke',['#1e1b4b','#0f0a2e','#000'],'#000','#312e81','#fff','#000','#fff','rgba(30,27,75,.8)','shadow','Теневые щупальца',.10,.10,'Она всегда позади тебя. Не оборачивайся.'],
+  ['el_lava','Лава','elemental','legendary','crater',['#fca5a5','#dc2626','#7f1d1d'],'#450a0a','#f87171','#450a0a','#7f1d1d','#450a0a','rgba(220,38,38,.9)','lava','Лавовые пузыри',.25,.45,'Она плавит всё, к чему прикасается. Даже твои сбережения.'],
+  ['pixel_blue','Синий пиксель','pixel','uncommon','pixel',['#bfdbfe','#3b82f6','#1e3a8a'],'#172554','#60a5fa','#000','#1e3a8a','#172554','rgba(59,130,246,.7)','pixelBlue','Синие пиксели',.08,.04,'Простой синий пиксель. Но он генерирует картошки.'],
+  ['mystic_rune','Руна','classic','legendary','circuit',['#e0e7ff','#818cf8','#3730a3'],'#1e1b4b','#c7d2fe','#1e1b4b','#3730a3','#1e1b4b','rgba(129,140,248,.9)','runeGlow','Руническое свечение',.38,.32,'На ней высечены древние символы. Они означают "клик".'],
+  ['pl_earth','Земля','planetary','legendary','dots',['#bbf7d0','#22c55e','#14532d'],'#052e16','#86efac','#052e16','#14532d','#052e16','rgba(34,197,94,.85)','planetEarth','Атмосфера Земли',.15,.50,'Внутри неё миллиарды людей. Ты — один из них.'],
+  ['acid_green','Яд','elemental','epic','dots',['#d9f99d','#84cc16','#3f6212'],'#1a2e05','#65a30d','#0a1a02','#1a2e05','#1a2e05','rgba(132,204,22,.85)','toxic','Ядовитые испарения',.22,.12,'Она пахнет миндалём. Не ешь.'],
+  ['spirit','Дух','classic','mythic','smoke',['#f3e8ff','#d8b4fe','#9333ea'],'#581c87','#c084fc','#3b0764','#581c87','#581c87','rgba(192,132,252,.9)','spirit','Духовное пламя',.65,.25,'Она — это не картошка. Это её призрак. И он кликает.'],
+  ['gold_coin','Монета','classic','rare','stripes',['#fef3c7','#f59e0b','#b45309'],'#78350f','#fbbf24','#451a03','#78350f','#78350f','rgba(251,191,36,.8)','goldCoin','Золотые монеты',.15,.15,'Она звенит в кармане. И приносит удачу.']
+  ['verity','Верити','classic','mythic','circuit',['#00f0ff','#0055ff','#001133'],'#00f0ff','#0055ff','#ffffff','#00f0ff','#00f0ff','rgba(0,240,255,.9)','verityCode','Код Верити',.80,.50,'Это не просто картошка. Это фрагмент кода, обретший сознание. Она знает, что ты кликаешь.'],
+  ['sixty_seven','67','pixel','mythic','pixel',['#ffcc00','#ff6600','#331100'],'#ffcc00','#ffaa00','#000000','#ff0000','#000000','rgba(255,102,0,.9)','sixtySevenGlow','Секретный код',.67,.67,'Число, которое нельзя объяснить. Оно просто есть. И оно приносит удачу.']
 ];
 const SKINS = SKINS_RAW.map(a => ({id:a[0],name:a[1],cat:a[2],rarity:a[3],texture:a[4],body:a[5],stroke:a[6],spots:a[7],pupil:a[8],mouth:a[9],brow:a[10],glow:a[11],aura:a[12],auraLabel:a[13],clickBonus:a[14],autoBonus:a[15],lore:a[16]}));
 const skinById = id => SKINS.find(s => s.id === id);
@@ -541,15 +579,42 @@ const SKIN_EFFECTS = {
   sapphire:    {autoMul:1.10, label:'+10% авто'},
   el_magma:    {autoMul:1.15, clickMul:0.95, label:'+15% авто, −5% клик'},
   pl_neptune:  {autoMul:1.20, label:'+20% авто'},
-  pl_galaxy:   {clickMul:1.20, label:'+20% клик'}
+  pl_galaxy:   {clickMul:1.20, label:'+20% клик'},
+  cyber_glitch:{globalMul:1.25, label:'+25% ко всему, но случаются глитчи'},
+  el_acid:{clickMul:1.20, autoMul:1.10, label:'+20% клик, +10% авто'},
+  pl_moon:{autoMul:1.30, label:'+30% авто'},
+  crystal_emerald:{soulsMul:1.30, label:'+30% душ'},
+  slime:{autoMul:1.15, label:'+15% авто'},
+  frost:{clickMul:1.35, label:'+35% клик'},
+  pl_star:{globalMul:1.40, label:'+40% ко всему'},
+  dark_soul:{soulsMul:1.50, label:'+50% душ'},
+  pixel_mario:{clickMul:1.40, label:'+40% клик'},
+  toxic_waste:{eventDamageMul:3, label:'×3 урон по ивентам'},
+  gold_bar:{autoMul:1.60, label:'+60% авто'},
+  ice_crystal:{clickMul:1.25, label:'+25% клик'},
+  pl_venus:{autoMul:1.80, label:'+80% авто'},
+  magic_potato:{globalMul:1.30, label:'+30% ко всему'},
+  neon_pink:{globalMul:1.50, label:'+50% ко всему'},
+  pl_pluto:{autoMul:1.05, label:'+5% авто'},
+  storm_lightning:{eventDamageMul:4, label:'×4 урон по ивентам'},
+  shadow:{soulsMul:1.25, label:'+25% душ'},
+  el_lava:{autoMul:1.70, label:'+70% авто'},
+  pixel_blue:{clickMul:1.10, label:'+10% клик'},
+  mystic_rune:{globalMul:1.35, label:'+35% ко всему'},
+  pl_earth:{autoMul:2.00, label:'+100% авто'},
+  acid_green:{eventDamageMul:2.5, label:'×2.5 урон по ивентам'},
+  spirit:{globalMul:1.75, label:'+75% ко всему'},
+  gold_coin:{clickMul:1.20, autoMul:1.20, label:'+20% клик/авто'},
+  verity: {globalMul: 2.0, soulsMul: 2.0, label: '×2 ко всему, ×2 душ (Код Верити)'},
+  sixty_seven: {clickMul: 1.67, autoMul: 1.67, eventDamageMul: 6.7, label: '+67% клик/авто, ×6.7 урон'}
 };
 
 const COLLECTION_BONUSES = [
-  {need:5,  autoMul:1.10, label:'5 скинов: ×1.10 авто'},
-  {need:10, clickMul:1.15, label:'10 скинов: ×1.15 клик'},
-  {need:15, soulsMul:1.25, label:'15 скинов: ×1.25 душ'},
-  {need:20, autoMul:1.50, label:'20 скинов: ×1.50 авто'},
-  {need:26, globalMul:2.00, label:'26 скинов: ×2 ко всему'}
+  {need:10, autoMul:1.15, label:'10 скинов: ×1.15 авто'},
+  {need:20, clickMul:1.25, label:'20 скинов: ×1.25 клик'},
+  {need:30, soulsMul:1.40, label:'30 скинов: ×1.40 душ'},
+  {need:40, autoMul:1.75, label:'40 скинов: ×1.75 авто'},
+  {need:51, globalMul:3.00, label:'51 скин: ×3 ко всему'}
 ];
 const CATEGORY_BONUSES = [
   {cat:'elemental', label:'Повелитель стихий (все elemental)', globalMul:1.10},
@@ -559,10 +624,37 @@ const CATEGORY_BONUSES = [
 ];
 
 const CASES = [
-  {id:'starter',name:'Стартовый',cost:5,grad:['#60a5fa','#2563eb'],stroke:'#1e3a8a',lid:'#3b82f6',w:{common:50,uncommon:28,rare:15,epic:6,legendary:1,mythic:0},skins:['default','dark','earth','green','mint','px_8bit','el_ice','gold','sapphire','pl_mars','purple']},
-  {id:'storm',name:'Клубневой шторм',cost:12,grad:['#4ade80','#15803d'],stroke:'#14532d',lid:'#22c55e',w:{common:22,uncommon:30,rare:26,epic:15,legendary:6,mythic:1},skins:['dark','earth','green','mint','px_8bit','px_gameboy','el_ice','el_fire','gold','sapphire','pl_mars','purple','toxic','ruby','el_storm','pl_saturn']},
-  {id:'elements_space',name:'Космос и Стихии',cost:30,grad:['#38bdf8','#4338ca'],stroke:'#1e1b4b',lid:'#0ea5e9',w:{common:0,uncommon:15,rare:25,epic:30,legendary:22,mythic:8},skins:['px_gameboy','el_ice','el_fire','el_storm','el_magma','pl_mars','pl_saturn','pl_neptune','pl_galaxy','pl_solar','pl_blackhole','px_cyber']},
-  {id:'abyss',name:'Бездна и Радуга',cost:45,grad:['#f472b6','#6d28d9'],stroke:'#4c1d95',lid:'#ec4899',w:{common:0,uncommon:10,rare:18,epic:30,legendary:26,mythic:16},skins:['el_fire','el_storm','el_magma','pl_saturn','pl_neptune','pl_galaxy','pl_solar','diamond','void','rainbow','px_cyber','pl_blackhole']}
+  // === КЕЙСЫ ПО КОЛЛЕКЦИЯМ ===
+  {id:'c_classic', name:'Классика и Магия', cost:10, grad:['#f5d76e','#d4a03c'], stroke:'#8a6420', lid:'#a67c2e', 
+   w:{common:35,uncommon:30,rare:20,epic:10,legendary:4,mythic:1}, 
+   skins:['default','dark','earth','green','mint','gold','sapphire','purple','toxic','ruby','diamond','void','rainbow','crystal_emerald','shadow','magic_potato','mystic_rune','spirit','gold_coin']},
+   
+  {id:'c_pixel', name:'Пиксельный мир', cost:10, grad:['#9bbc0f','#306230'], stroke:'#0f380f', lid:'#8bac0f', 
+   w:{common:40,uncommon:35,rare:18,epic:6,legendary:0,mythic:1}, 
+   skins:['px_8bit','px_gameboy','px_cyber','cyber_glitch','pixel_mario','pixel_blue']},
+   
+  {id:'c_elemental', name:'Стихии', cost:10, grad:['#f97316','#b91c1c'], stroke:'#7f1d1d', lid:'#ea580c', 
+   w:{common:25,uncommon:30,rare:25,epic:14,legendary:5,mythic:1}, 
+   skins:['el_ice','el_fire','el_storm','el_magma','el_acid','el_lava','acid_green','slime','frost','toxic_waste','storm_lightning','ice_crystal']},
+   
+  {id:'c_planetary', name:'Планеты', cost:10, grad:['#38bdf8','#1e1b4b'], stroke:'#0f0a2e', lid:'#0ea5e9', 
+   w:{common:30,uncommon:30,rare:20,epic:10,legendary:9,mythic:1}, 
+   skins:['pl_mars','pl_saturn','pl_neptune','pl_galaxy','pl_solar','pl_blackhole','pl_moon','pl_star','pl_venus','pl_pluto','pl_earth']},
+
+  // === ОСОБЫЕ КЕЙСЫ ===
+  {id:'c_all_in', name:'Всё или ничего', cost:25, grad:['#ef4444','#000'], stroke:'#7f1d1d', lid:'#dc2626', 
+   // Шанс мифика тут 0, потому что в пуле скинов мификов нет.
+   w:{common:60,uncommon:35,rare:4,epic:0.9,legendary:0.1,mythic:0}, 
+   skins:['default','dark','green','mint','earth','px_8bit','gold','sapphire','el_ice','el_fire','pl_mars']}, 
+   
+  {id:'c_all_skins', name:'Всё, что пожелаешь', cost:15, grad:['#a78bfa','#f472b6'], stroke:'#4c1d95', lid:'#ec4899', 
+   // Тут есть ВСЁ, поэтому стандартные шансы
+   w:{common:50,uncommon:28,rare:15,epic:6,legendary:0.9,mythic:0.1}, 
+   skins:['default','dark','earth','green','mint','gold','sapphire','purple','toxic','ruby','diamond','void','rainbow','px_8bit','px_gameboy','px_cyber','el_ice','el_fire','el_storm','el_magma','pl_mars','pl_saturn','pl_neptune','pl_galaxy','pl_solar','pl_blackhole','cyber_glitch','el_acid','pl_moon','crystal_emerald','slime','frost','pl_star','dark_soul','pixel_mario','toxic_waste','gold_bar','ice_crystal','pl_venus','magic_potato','neon_pink','pl_pluto','storm_lightning','shadow','el_lava','pixel_blue','mystic_rune','pl_earth','acid_green','spirit','gold_coin']}
+
+   {id:'c_verity_67', name:'За пределами возможного', cost:30, grad:['#00f0ff','#ff6600'], stroke:'#000', lid:'#fff', 
+      w:{common:88,uncommon:0,rare:0,epic:0,legendary:0,mythic:12}, 
+   skins:['default','verity','sixty_seven']}
 ];
 const caseById = id => CASES.find(c => c.id === id) || CASES[0];
 
