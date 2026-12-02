@@ -1887,19 +1887,41 @@ function applySkin(id){
     document.getElementById('bodyStop2').setAttribute('stop-color', '#a16207');
     if (baseFace) baseFace.style.display = 'none';
     if (detailsContainer) {
-      detailsContainer.innerHTML = `
+            detailsContainer.innerHTML = `
+        <!-- Глаза -->
         <ellipse cx="75" cy="85" rx="6" ry="12" fill="#000" transform="rotate(-15 75 85)"/>
         <ellipse cx="125" cy="85" rx="6" ry="12" fill="#000" transform="rotate(15 125 85)"/>
+        
+        <!-- Черная основа рта -->
         <path d="M 45 105 Q 100 165 155 105 Q 100 130 45 105" fill="#000" />
         
-        <!-- Зубы (7 штук, ровные) -->
-        <path d="M 55 112 L 65 118 L 65 125 L 55 120 Z" fill="#fff" />
-        <path d="M 70 116 L 80 121 L 80 132 L 70 128 Z" fill="#fff" />
-        <path d="M 85 119 L 95 123 L 95 142 L 85 138 Z" fill="#fff" />
-        <path d="M 100 121 L 110 123 L 110 148 L 100 144 Z" fill="#fff" />
-        <path d="M 115 119 L 125 123 L 125 142 L 115 138 Z" fill="#fff" />
-        <path d="M 130 116 L 140 121 L 140 132 L 130 128 Z" fill="#fff" />
-        <path d="M 145 112 L 155 118 L 155 125 L 145 120 Z" fill="#fff" />
+        <!-- МАСКА (форма рта для обрезки зубов) -->
+        <clipPath id="teethClipMain">
+          <path d="M 48 108 Q 100 155 152 108 Q 100 125 48 108" />
+        </clipPath>
+
+        <!-- Зубы (длинные полосы, которые обрежутся маской) -->
+        <g clip-path="url(#teethClipMain)">
+          <!-- Верхний ряд зубов -->
+          <rect x="55"  y="90" width="10" height="80" fill="#fff" />
+          <rect x="70"  y="90" width="10" height="80" fill="#fff" />
+          <rect x="85"  y="90" width="10" height="80" fill="#fff" />
+          <rect x="100" y="90" width="10" height="80" fill="#fff" />
+          <rect x="115" y="90" width="10" height="80" fill="#fff" />
+          <rect x="130" y="90" width="10" height="80" fill="#fff" />
+          <rect x="145" y="90" width="10" height="80" fill="#fff" />
+          
+          <!-- Нижний ряд зубов (рисуем крест-накрест с черными промежутками) -->
+          <rect x="62"  y="90" width="5" height="80" fill="#000" />
+          <rect x="77"  y="90" width="5" height="80" fill="#000" />
+          <rect x="92"  y="90" width="5" height="80" fill="#000" />
+          <rect x="107" y="90" width="5" height="80" fill="#000" />
+          <rect x="122" y="90" width="5" height="80" fill="#000" />
+          <rect x="137" y="90" width="5" height="80" fill="#000" />
+        </g>
+        
+        <!-- Обводка рта (скрывает стыки сверху и снизу) -->
+        <path d="M 45 105 Q 100 165 155 105 Q 100 130 45 105" fill="none" stroke="#000" stroke-width="4" />
       `;
     }
   } else {
