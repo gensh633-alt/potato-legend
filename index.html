@@ -1888,33 +1888,18 @@ function applySkin(id){
 
     if (baseFace) baseFace.style.display = 'none';
     if (detailsContainer) {
-        detailsContainer.innerHTML = `
-        <!-- Глаза -->
+              detailsContainer.innerHTML = `
+        <!-- Черные косые глаза -->
         <ellipse cx="75" cy="85" rx="6" ry="12" fill="#000" transform="rotate(-15 75 85)"/>
         <ellipse cx="125" cy="85" rx="6" ry="12" fill="#000" transform="rotate(15 125 85)"/>
-
-        <!-- Тень рта (черная основа) -->
-        <path d="M 45 110 Q 100 165 155 110 Q 100 130 45 110" fill="#000" />
         
-        <!-- Белая улыбка -->
-        <path d="M 50 115 Q 100 150 150 115 Q 100 130 50 115" fill="#fff" />
+        <!-- Контур рта -->
+        <path d="M 45 105 Q 100 165 155 105 Q 100 130 45 105" fill="#000" />
 
-        <!-- Черные промежутки (обрезаются по форме белой улыбки) -->
-        <clipPath id="teethClip_verity">
-          <path d="M 50 115 Q 100 150 150 115 Q 100 130 50 115" />
-        </clipPath>
-
-        <g clip-path="url(#teethClip_verity)">
-          <!-- Рисуем жирные черные линии (промежутки) прямо по белому -->
-          <path d="
-            M 60 110 L 65 160
-            M 75 110 L 80 160
-            M 90 110 L 95 160
-            M 105 110 L 110 160
-            M 120 110 L 125 160
-            M 135 110 L 140 160
-          " stroke="#000" stroke-width="6" />
-        </g>
+        <!-- Белые зубы (3 прямоугольника) -->
+        <rect x="70" y="115" width="12" height="18" fill="#fff" />
+        <rect x="94" y="115" width="12" height="18" fill="#fff" />
+        <rect x="118" y="115" width="12" height="18" fill="#fff" />
       `;
     }
   } else if (s.id === 'sixty_seven') {
