@@ -214,13 +214,13 @@
        <g id="potatoDetails"></g>
       <ellipse class="spot" cx="70" cy="68" rx="11" ry="6.5" fill="#b8862e" opacity=".5"/><ellipse class="spot" cx="136" cy="96" rx="13" ry="7.5" fill="#b8862e" opacity=".45"/><ellipse class="spot" cx="84" cy="152" rx="10" ry="5.5" fill="#b8862e" opacity=".5"/><ellipse class="spot" cx="140" cy="150" rx="7.5" ry="4.5" fill="#b8862e" opacity=".4"/><ellipse class="spot" cx="52" cy="122" rx="9" ry="5" fill="#b8862e" opacity=".45"/>
       <ellipse class="blush" cx="62" cy="108" rx="10" ry="6" fill="#e88" opacity=".35"/><ellipse class="blush" cx="138" cy="108" rx="10" ry="6" fill="#e88" opacity=".35"/>
-      <path class="brow" id="browL" d="M 66 74 Q 78 70 90 74" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/><path class="brow" id="browR" d="M 110 74 Q 122 70 134 74" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g id="baseFace"><path class="brow" id="browL" d="M 66 74 Q 78 70 90 74" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/><path class="brow" id="browR" d="M 110 74 Q 122 70 134 74" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/>
       <circle cx="78" cy="88" r="11" fill="#fff"/><circle cx="122" cy="88" r="11" fill="#fff"/>
       <g clip-path="url(#eyeLClip)"><circle class="pupil" id="pupilL" cx="78" cy="88" r="6" fill="#3a2a1a"/><circle class="pupil" id="pupilLHi" cx="80" cy="86" r="2" fill="#fff"/></g>
       <g clip-path="url(#eyeRClip)"><circle class="pupil" id="pupilR" cx="122" cy="88" r="6" fill="#3a2a1a"/><circle class="pupil" id="pupilRHi" cx="124" cy="86" r="2" fill="#fff"/></g>
       <g class="eyelid" id="eyelidL"><circle cx="78" cy="88" r="11" fill="url(#potatoGrad)"/><path d="M 67 88 Q 78 82 89 88" stroke="#8a6420" stroke-width="2" fill="none"/></g>
       <g class="eyelid" id="eyelidR"><circle cx="122" cy="88" r="11" fill="url(#potatoGrad)"/><path d="M 111 88 Q 122 82 133 88" stroke="#8a6420" stroke-width="2" fill="none"/></g>
-      <path id="mouth" d="M 78 120 Q 100 138 122 120" stroke="#5a3a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path id="mouth" d="M 78 120 Q 100 138 122 120" stroke="#5a3a10" stroke-width="4" fill="none" stroke-linecap="round"/></g>
     </g>
   </svg>
 </div>
@@ -1834,33 +1834,34 @@ function applySkin(id){
   ['bodyStop0','bodyStop1','bodyStop2'].forEach((k,i)=>$('#'+k).setAttribute('stop-color',s.body[i]));
   
   // 2. Если это Верити — принудительно делаем его желтым
+   // 2. Если это Верити — принудительно делаем его желтым и меняем лицо
   if (s.id === 'verity') {
-    extraTop = `...`;
-    
-    // Скрываем ВСЕ стандартные элементы лица
-    document.getElementById('browL').style.display = 'none';
-    document.getElementById('browR').style.display = 'none';
-    document.getElementById('mouth').style.display = 'none';
-    document.getElementById('pupilL').style.display = 'none';
-    document.getElementById('pupilR').style.display = 'none';
-    
-    // ГЛАВНОЕ: Скрываем белки глаз и веки
-    document.querySelectorAll('#potatoBody > circle').forEach(c => c.style.display = 'none');
-    document.querySelectorAll('.eyelid').forEach(e => e.style.display = 'none');
-    document.querySelectorAll('.spot').forEach(e => e.style.display = 'none'); // убираем родинки
-} else {
-    // Возвращаем всё обратно для других скинов
-    document.getElementById('browL').style.display = '';
-    document.getElementById('browR').style.display = '';
-    document.getElementById('mouth').style.display = '';
-    document.getElementById('pupilL').style.display = '';
-    document.getElementById('pupilR').style.display = '';
-    
-    document.querySelectorAll('#potatoBody > circle').forEach(c => c.style.display = '');
-    document.querySelectorAll('.eyelid').forEach(e => e.style.display = '');
-    document.querySelectorAll('.spot').forEach(e => e.style.display = '');
-}
+    document.getElementById('bodyStop0').setAttribute('stop-color', '#fde047');
+    document.getElementById('bodyStop1').setAttribute('stop-color', '#eab308');
+    document.getElementById('bodyStop2').setAttribute('stop-color', '#a16207');
 
+    // Прячем СТАРОЕ лицо целиком (тег <g id="baseFace">, который мы добавили в HTML)
+    const baseFace = document.getElementById('baseFace');
+    if (baseFace) baseFace.style.display = 'none';
+
+    // Рисуем НОВОЕ лицо
+    extraTop = `
+      <!-- Черные косые глаза -->
+      <ellipse cx="75" cy="85" rx="6" ry="12" fill="#000" transform="rotate(-15 75 85)"/>
+      <ellipse cx="125" cy="85" rx="6" ry="12" fill="#000" transform="rotate(15 125 85)"/>
+      
+      <!-- Огромная улыбка с зубами -->
+      <path d="M 45 105 Q 100 160 155 105 Q 100 130 45 105" fill="#000" />
+      <path d="M 50 108 Q 100 150 150 108 Q 100 130 50 108" fill="#fff" />
+      
+      <!-- Зубы (вертикальные полоски) -->
+      <path d="M 60 115 L 65 130 M 75 120 L 80 140 M 90 124 L 95 145 M 105 124 L 110 145 M 120 120 L 125 140 M 135 115 L 140 130" stroke="#000" stroke-width="2"/>
+    `;
+  } else {
+    // Возвращаем старое лицо для всех остальных скинов
+    const baseFace = document.getElementById('baseFace');
+    if (baseFace) baseFace.style.display = '';
+  }
   $('#potatoEllipse').setAttribute('stroke',s.stroke);
   $('#potatoTextureLayer').innerHTML = texSVG(s.texture,s.stroke);
   $$('.spot').forEach(el=>el.setAttribute('fill',s.spots));
