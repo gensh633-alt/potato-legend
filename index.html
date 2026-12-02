@@ -205,22 +205,50 @@
       </filter>
     </defs>
     
-    <g id="potatoBackDetails"></g>
+        <g id="potatoBackDetails"></g>
     <g id="potatoBody">
       <path id="potatoEllipse" d="M 96 16 C 128 14, 162 32, 173 66 C 182 94, 176 125, 165 152 C 154 178, 125 190, 96 189 C 66 188, 39 175, 29 147 C 19 119, 21 86, 36 58 C 49 32, 68 18, 96 16 Z" filter="url(#dropShadow)" fill="url(#potatoGrad)" stroke="#8a6420" stroke-width="3.2"/>
       <g id="potatoTextureLayer" clip-path="url(#potatoClip)" opacity=".35" pointer-events="none"></g>
       
       <ellipse cx="75" cy="60" rx="35" ry="20" fill="white" opacity="0.25" transform="rotate(-20 75 60)"/>
-       <g id="potatoDetails"></g>
-      <ellipse class="spot" cx="70" cy="68" rx="11" ry="6.5" fill="#b8862e" opacity=".5"/><ellipse class="spot" cx="136" cy="96" rx="13" ry="7.5" fill="#b8862e" opacity=".45"/><ellipse class="spot" cx="84" cy="152" rx="10" ry="5.5" fill="#b8862e" opacity=".5"/><ellipse class="spot" cx="140" cy="150" rx="7.5" ry="4.5" fill="#b8862e" opacity=".4"/><ellipse class="spot" cx="52" cy="122" rx="9" ry="5" fill="#b8862e" opacity=".45"/>
-      <ellipse class="blush" cx="62" cy="108" rx="10" ry="6" fill="#e88" opacity=".35"/><ellipse class="blush" cx="138" cy="108" rx="10" ry="6" fill="#e88" opacity=".35"/>
-      <g id="baseFace"><path class="brow" id="browL" d="M 66 74 Q 78 70 90 74" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/><path class="brow" id="browR" d="M 110 74 Q 122 70 134 74" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="78" cy="88" r="11" fill="#fff"/><circle cx="122" cy="88" r="11" fill="#fff"/>
-      <g clip-path="url(#eyeLClip)"><circle class="pupil" id="pupilL" cx="78" cy="88" r="6" fill="#3a2a1a"/><circle class="pupil" id="pupilLHi" cx="80" cy="86" r="2" fill="#fff"/></g>
-      <g clip-path="url(#eyeRClip)"><circle class="pupil" id="pupilR" cx="122" cy="88" r="6" fill="#3a2a1a"/><circle class="pupil" id="pupilRHi" cx="124" cy="86" r="2" fill="#fff"/></g>
-      <g class="eyelid" id="eyelidL"><circle cx="78" cy="88" r="11" fill="url(#potatoGrad)"/><path d="M 67 88 Q 78 82 89 88" stroke="#8a6420" stroke-width="2" fill="none"/></g>
-      <g class="eyelid" id="eyelidR"><circle cx="122" cy="88" r="11" fill="url(#potatoGrad)"/><path d="M 111 88 Q 122 82 133 88" stroke="#8a6420" stroke-width="2" fill="none"/></g>
-      <path id="mouth" d="M 78 120 Q 100 138 122 120" stroke="#5a3a10" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      
+      <!-- Пятнышки -->
+      <ellipse class="spot" cx="70" cy="68" rx="11" ry="6.5" fill="#b8862e" opacity=".5"/>
+      <ellipse class="spot" cx="136" cy="96" rx="13" ry="7.5" fill="#b8862e" opacity=".45"/>
+      <ellipse class="spot" cx="84" cy="152" rx="10" ry="5.5" fill="#b8862e" opacity=".5"/>
+      <ellipse class="spot" cx="140" cy="150" rx="7.5" ry="4.5" fill="#b8862e" opacity=".4"/>
+      <ellipse class="spot" cx="52" cy="122" rx="9" ry="5" fill="#b8862e" opacity=".45"/>
+      
+      <!-- Румянец -->
+      <ellipse class="blush" cx="62" cy="108" rx="10" ry="6" fill="#e88" opacity=".35"/>
+      <ellipse class="blush" cx="138" cy="108" rx="10" ry="6" fill="#e88" opacity=".35"/>
+      
+      <g id="potatoDetails"></g> <!-- Детали (короны, шрамы) -->
+
+      <!-- СТАРОЕ ЛИЦО -->
+      <g id="baseFace">
+        <path class="brow" id="browL" d="M 66 74 Q 78 70 90 74" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path class="brow" id="browR" d="M 110 74 Q 122 70 134 74" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="78" cy="88" r="11" fill="#fff"/>
+        <circle cx="122" cy="88" r="11" fill="#fff"/>
+        <g clip-path="url(#eyeLClip)">
+          <circle class="pupil" id="pupilL" cx="78" cy="88" r="6" fill="#3a2a1a"/>
+          <circle class="pupil" id="pupilLHi" cx="80" cy="86" r="2" fill="#fff"/>
+        </g>
+        <g clip-path="url(#eyeRClip)">
+          <circle class="pupil" id="pupilR" cx="122" cy="88" r="6" fill="#3a2a1a"/>
+          <circle class="pupil" id="pupilRHi" cx="124" cy="86" r="2" fill="#fff"/>
+        </g>
+        <g class="eyelid" id="eyelidL">
+          <circle cx="78" cy="88" r="11" fill="url(#potatoGrad)"/>
+          <path d="M 67 88 Q 78 82 89 88" stroke="#8a6420" stroke-width="2" fill="none"/>
+        </g>
+        <g class="eyelid" id="eyelidR">
+          <circle cx="122" cy="88" r="11" fill="url(#potatoGrad)"/>
+          <path d="M 111 88 Q 122 82 133 88" stroke="#8a6420" stroke-width="2" fill="none"/>
+        </g>
+        <path id="mouth" d="M 78 120 Q 100 138 122 120" stroke="#5a3a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
     </g>
   </svg>
 </div>
