@@ -1835,10 +1835,31 @@ function applySkin(id){
   
   // 2. Если это Верити — принудительно делаем его желтым
   if (s.id === 'verity') {
-    document.getElementById('bodyStop0').setAttribute('stop-color', '#fde047');
-    document.getElementById('bodyStop1').setAttribute('stop-color', '#eab308');
-    document.getElementById('bodyStop2').setAttribute('stop-color', '#a16207');
-  }
+    extraTop = `...`;
+    
+    // Скрываем ВСЕ стандартные элементы лица
+    document.getElementById('browL').style.display = 'none';
+    document.getElementById('browR').style.display = 'none';
+    document.getElementById('mouth').style.display = 'none';
+    document.getElementById('pupilL').style.display = 'none';
+    document.getElementById('pupilR').style.display = 'none';
+    
+    // ГЛАВНОЕ: Скрываем белки глаз и веки
+    document.querySelectorAll('#potatoBody > circle').forEach(c => c.style.display = 'none');
+    document.querySelectorAll('.eyelid').forEach(e => e.style.display = 'none');
+    document.querySelectorAll('.spot').forEach(e => e.style.display = 'none'); // убираем родинки
+} else {
+    // Возвращаем всё обратно для других скинов
+    document.getElementById('browL').style.display = '';
+    document.getElementById('browR').style.display = '';
+    document.getElementById('mouth').style.display = '';
+    document.getElementById('pupilL').style.display = '';
+    document.getElementById('pupilR').style.display = '';
+    
+    document.querySelectorAll('#potatoBody > circle').forEach(c => c.style.display = '');
+    document.querySelectorAll('.eyelid').forEach(e => e.style.display = '');
+    document.querySelectorAll('.spot').forEach(e => e.style.display = '');
+}
 
   $('#potatoEllipse').setAttribute('stroke',s.stroke);
   $('#potatoTextureLayer').innerHTML = texSVG(s.texture,s.stroke);
