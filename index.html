@@ -1886,42 +1886,32 @@ function applySkin(id){
     document.getElementById('bodyStop1').setAttribute('stop-color', '#eab308');
     document.getElementById('bodyStop2').setAttribute('stop-color', '#a16207');
     if (baseFace) baseFace.style.display = 'none';
+    
     if (detailsContainer) {
-            detailsContainer.innerHTML = `
-        <!-- Глаза -->
+      detailsContainer.innerHTML = `
         <ellipse cx="75" cy="85" rx="6" ry="12" fill="#000" transform="rotate(-15 75 85)"/>
         <ellipse cx="125" cy="85" rx="6" ry="12" fill="#000" transform="rotate(15 125 85)"/>
         
-        <!-- Черная основа рта -->
-        <path d="M 45 105 Q 100 165 155 105 Q 100 130 45 105" fill="#000" />
+        <!-- Рот (черная основа) -->
+        <path d="M 55 115 Q 100 160 145 115 Q 100 135 55 115" fill="#000" />
         
-        <!-- МАСКА (форма рта для обрезки зубов) -->
+        <!-- Маска для обрезки зубов ровно по рту -->
         <clipPath id="teethClipMain">
-          <path d="M 48 108 Q 100 155 152 108 Q 100 125 48 108" />
+          <path d="M 55 115 Q 100 160 145 115 Q 100 135 55 115" />
         </clipPath>
-
-        <!-- Зубы (длинные полосы, которые обрежутся маской) -->
-        <g clip-path="url(#teethClipMain)">
-          <!-- Верхний ряд зубов -->
-          <rect x="55"  y="90" width="10" height="80" fill="#fff" />
-          <rect x="70"  y="90" width="10" height="80" fill="#fff" />
-          <rect x="85"  y="90" width="10" height="80" fill="#fff" />
-          <rect x="100" y="90" width="10" height="80" fill="#fff" />
-          <rect x="115" y="90" width="10" height="80" fill="#fff" />
-          <rect x="130" y="90" width="10" height="80" fill="#fff" />
-          <rect x="145" y="90" width="10" height="80" fill="#fff" />
-          
-          <!-- Нижний ряд зубов (рисуем крест-накрест с черными промежутками) -->
-          <rect x="62"  y="90" width="5" height="80" fill="#000" />
-          <rect x="77"  y="90" width="5" height="80" fill="#000" />
-          <rect x="92"  y="90" width="5" height="80" fill="#000" />
-          <rect x="107" y="90" width="5" height="80" fill="#000" />
-          <rect x="122" y="90" width="5" height="80" fill="#000" />
-          <rect x="137" y="90" width="5" height="80" fill="#000" />
-        </g>
         
-        <!-- Обводка рта (скрывает стыки сверху и снизу) -->
-        <path d="M 45 105 Q 100 165 155 105 Q 100 130 45 105" fill="none" stroke="#000" stroke-width="4" />
+        <!-- Зубы (рисуем большой белый блок и разрезаем черными линиями) -->
+        <g clip-path="url(#teethClipMain)">
+          <rect x="55" y="100" width="90" height="60" fill="#fff" />
+          
+          <!-- Черные промежутки между зубами (7 штук) -->
+          <rect x="65" y="100" width="4" height="60" fill="#000" />
+          <rect x="80" y="100" width="4" height="60" fill="#000" />
+          <rect x="95" y="100" width="4" height="60" fill="#000" />
+          <rect x="110" y="100" width="4" height="60" fill="#000" />
+          <rect x="125" y="100" width="4" height="60" fill="#000" />
+          <rect x="140" y="100" width="4" height="60" fill="#000" />
+        </g>
       `;
     }
   } else {
