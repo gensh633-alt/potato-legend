@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>КАРТОШКА-ЛЕГЕНДА v20.0</title>
+ 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+ 
 <style>
   *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
   body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at 50% 30%,#1a1a2e,#0f0f1a);color:#eee;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);transition:filter .6s}
@@ -2975,9 +2980,91 @@ function initWinterRoom() {
     snowContainer.appendChild(flake);
   }
 }
-
 // Запускаем после загрузки
 initWinterRoom();
+
+// ==== FIREBASE ЛИДЕРБОРД ====
+const firebaseConfig = {
+  apiKey: "AIzaSyDqO7ZZMQ6F3aKvaMm5D9tGMz4XTJTrAeg",
+  authDomain: "potatotaplegend.firebaseapp.com",
+  projectId: "potatotaplegend",
+  storageBucket: "potatotaplegend.firebasestorage.app",
+  messagingSenderId: "70423019945",
+  appId: "1:70423019945:web:1b46325d0cff4bc882c4b8",
+  measurementId: "G-L7DGJNQWP7"
+};
+
+// Инициализация
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+const leaderboardRef = db.collection('leaderboard');
+
+// Анонимный вход (нужен для правил безопасности)
+auth.signInAnonymously().catch(e => console.error("Auth error:", e));
+
+// Отправка счёта
+async function submitScoreToFirebase() {
+  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+  if (!tgUser) return;
+
+  const userId = String(tgUser.id);
+  const userName = tgUser.first_name || 'Игрок';
+  const currentScore = state.totalAllTime;
+
+  try {
+    const docRef = leaderboardRef.doc(userId);
+    const doc = await docRef.get();
+
+    if (!doc.exists || (doc.data().score < currentScore)) {
+      await docRef.set({
+        name: userName,
+        score: currentScore,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      console.log("Счёт обновлен в Firebase");
+    }
+  } catch (e) {
+    console.error("Ошибка отправки в Firebase:", e);
+  }
+}
+
+// Загрузка топа
+async function loadLeaderboardFromFirebase() {
+  const container = document.getElementById('leaderboardBody');
+  if (!container) return;
+  container.innerHTML = '<div style="text-align:center;color:#8a8aa3">Загрузка...</div>';
+
+  try {
+    const snapshot = await leaderboardRef.orderBy('score', 'desc').limit(50).get();
+    if (snapshot.empty) {
+      container.innerHTML = '<div style="text-align:center;color:#8a8aa3">Пока никто не играл.</div>';
+      return;
+    }
+
+    let html = '';
+    snapshot.forEach((doc, index) => {
+      const data = doc.data();
+      const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
+      html += `
+        <div style="display:flex; justify-content:space-between; padding:10px; 
+                    background:${index < 3 ? '#26263f' : '#1d1d30'}; 
+                    border-radius:8px; margin-bottom:6px; border:1px solid #2a2a44">
+          <span style="font-weight:700">${medal} ${data.name}</span>
+          <span style="color:#ffd23f; font-weight:800">${fmt(data.score)}</span>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  } catch (e) {
+    console.error("Ошибка загрузки:", e);
+    container.innerHTML = '<div style="text-align:center;color:#f87171">Ошибка загрузки</div>';
+  }
+}
+
+// Автоотправка раз в 30 секунд и при закрытии
+setInterval(submitScoreToFirebase, 30000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) submitScoreToFirebase(); });
 </script>
 </body>
 </html>
